@@ -6,8 +6,8 @@
    ===================================== */
 
 .education-section {
-    padding-top: 100px;
-    padding-bottom: 100px;
+    padding-top: 48px;
+    padding-bottom: 48px;
 }
 
 .education-intro {
@@ -20,7 +20,7 @@
 
 .education-container {
     max-width: 960px;
-    margin: 50px auto 0;
+    margin: 0 auto;
 }
 
 .education-subtitle {
@@ -309,7 +309,7 @@
 }
 
 .learning-card[open] .learning-content {
-    animation: educationReveal 0.3s ease;
+    animation: none;
 }
 
 .learning-item {
@@ -375,8 +375,8 @@
    ===================================== */
 
 .languages-section {
-    margin-top: 70px;
-    scroll-margin-top: 100px;
+    margin-top: 0;
+    max-width: 1020px;
 }
 
 .languages-heading {
@@ -384,9 +384,9 @@
     margin-bottom: 30px;
 }
 
-.languages-heading h3 {
+.languages-heading h2 {
     font-family: Georgia, serif;
-    font-size: 30px;
+    font-size: clamp(30px, 4vw, 42px);
     font-weight: normal;
     color: #303F34;
     margin: 0 0 12px;
@@ -549,12 +549,12 @@
 @media (max-width: 760px) {
 
     .education-section {
-        padding-top: 70px;
-        padding-bottom: 70px;
+        padding-top: 36px;
+        padding-bottom: 36px;
     }
 
     .education-container {
-        margin-top: 35px;
+        margin-top: 0;
     }
 
     .education-subtitle {
@@ -585,7 +585,7 @@
     }
 
     .languages-section {
-        margin-top: 55px;
+        margin-top: 0;
     }
 
 }
@@ -700,3 +700,6 @@
     }
 
 }
+
+.languages-heading .section-label { margin: 0 0 12px; font-size: 11px; }
+.languages-heading > p:not(.section-label) { margin: 12px auto 0; text-align: center; }

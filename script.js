@@ -499,27 +499,7 @@ if (russianLevel) {
 }
 
 
-// Load additional education styles.
-
-if (educationSection) {
-
-    const effectsStylesheet = document.createElement("link");
-
-    effectsStylesheet.rel = "stylesheet";
-
-    effectsStylesheet.href = "education-effects.css";
-
-    document.head.appendChild(effectsStylesheet);
-
-
-    effectsStylesheet.addEventListener("load", () => {
-
-        initializeEducationReveal();
-
-    }, { once: true });
-
-}
-
+initializeEducationReveal();
 
 // =====================================
 // EDUCATION SCROLL REVEAL
@@ -547,7 +527,7 @@ function initializeEducationReveal() {
     );
 
     const languageCards = Array.from(
-        educationSection.querySelectorAll(".language-card")
+        document.querySelectorAll("#languages .language-card")
     );
 
 
@@ -620,12 +600,18 @@ function initializeEducationReveal() {
     revealElements.forEach(element => {
 
         revealObserver.observe(element);
+        if (element.classList.contains("card-reveal")) {
+            element.addEventListener("animationend", event => {
+                if (event.target === element && event.animationName === "educationCardReveal") element.classList.remove("card-reveal");
+            });
+        }
 
         // Keep keyboard navigation accessible.
 
         element.addEventListener("focusin", () => {
 
             element.classList.add("is-revealed");
+            if (element.classList.contains("card-reveal")) element.classList.remove("card-reveal");
 
             revealObserver.unobserve(element);
 
@@ -659,4 +645,48 @@ function initializeEducationReveal() {
 // WEBSITE READY
 // =====================================
 
-console.log("Secret Pixel Garden — v0.5 ♡");
+// Sticky navigation height
+const navbar = document.querySelector(".navbar");
+if (navbar) {
+    const updateNavbarHeight = () => document.documentElement.style.setProperty("--navbar-height", `${navbar.offsetHeight}px`);
+    updateNavbarHeight();
+    if ("ResizeObserver" in window) new ResizeObserver(updateNavbarHeight).observe(navbar);
+    else window.addEventListener("resize", updateNavbarHeight);
+}
+
+// Inventory: hover previews and click-to-pin, with explicit dismissal.
+const skillSlots = [...document.querySelectorAll("details.skill-slot")];
+let pinnedSkill = null;
+function showSkill(slot = null) {
+    skillSlots.forEach(item => { item.open = item === slot; });
+}
+skillSlots.forEach(slot => {
+    const summary = slot.querySelector("summary");
+    summary.addEventListener("click", event => {
+        event.preventDefault();
+        pinnedSkill = pinnedSkill === slot ? null : slot;
+        showSkill(pinnedSkill);
+    });
+    slot.addEventListener("pointerenter", event => {
+        if (event.pointerType === "mouse") {
+            if (pinnedSkill !== slot) pinnedSkill = null;
+            showSkill(slot);
+        }
+    });
+    slot.addEventListener("pointerleave", event => {
+        if (event.pointerType === "mouse") showSkill(pinnedSkill);
+    });
+});
+document.addEventListener("click", event => {
+    if (!event.target.closest("details.skill-slot")) {
+        pinnedSkill = null;
+        showSkill();
+    }
+});
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        pinnedSkill = null;
+        showSkill();
+    }
+});
+console.log("Secret Pixel Garden — v0.6.1 ♡");

@@ -463,8 +463,8 @@ h2 {
 .content-section {
     max-width: 1100px;
     margin: 0 auto;
-    padding: 80px 30px;
-    scroll-margin-top: 90px;
+    padding: 48px 30px;
+    scroll-margin-top: 32px;
 }
 
 .content-section h2 {
@@ -484,15 +484,15 @@ h2 {
 
 .about-section {
     max-width: 1000px;
-    padding-top: 90px;
-    padding-bottom: 110px;
+    padding-top: 48px;
+    padding-bottom: 48px;
 }
 
 /* SECTION HEADING */
 
 .section-heading {
     text-align: center;
-    margin-bottom: 50px;
+    margin-bottom: 32px;
 }
 
 .section-heading .section-label {
@@ -849,13 +849,13 @@ h2 {
     }
 
     .content-section {
-        padding: 60px 24px;
-        scroll-margin-top: 140px;
+        padding: 36px 24px;
+        scroll-margin-top: 105px;
     }
 
     .about-section {
-        padding-top: 60px;
-        padding-bottom: 70px;
+        padding-top: 36px;
+        padding-bottom: 36px;
     }
 
     .section-heading {
@@ -932,3 +932,6 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
     .pixel-heart { display: none; }
 }
+
+/* Anchor offset follows the actual sticky navigation height. */
+.content-section { scroll-margin-top: var(--navbar-height, 72px); }

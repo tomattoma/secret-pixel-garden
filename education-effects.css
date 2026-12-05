@@ -15,12 +15,12 @@
     text-align: center;
 }
 
-.languages-section .languages-heading h3 {
+.languages-section .languages-heading h2 {
     width: 100%;
     text-align: center;
 }
 
-.languages-section .languages-heading p {
+.languages-section .languages-heading p:not(.section-label) {
     display: block;
     width: 100%;
     max-width: none;
@@ -266,7 +266,7 @@
    KEYBOARD ACCESSIBILITY
    ===================================== */
 
-.card-reveal:focus-within {
+.card-reveal:not(.is-revealed):focus-within {
     opacity: 1;
     transform: none;
     animation: none;

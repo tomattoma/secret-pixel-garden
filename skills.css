@@ -1,0 +1,38 @@
+/* Secret Pixel Garden — Skills & Tools v0.6 */
+#skills { max-width: 850px; margin-inline: auto; }
+#skills .skills-intro { max-width: 100%; margin: 14px auto 0; text-align: center; color: #56775B; line-height: 1.7; }
+.skills-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.skills-card { --slot-bg:#DAD2E3; --slot-edge:#A398B2; --slot-dark:#BEB3CC; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #FFFCF5; border: 1px solid var(--slot-edge); border-radius: 5px; box-shadow: 4px 4px 0 var(--slot-bg); }
+.skills-card h3 { display: flex; align-items: center; gap: 12px; margin: 0; min-height: 32px; font: normal 20px/1.25 Georgia,serif; color: #303F34; }
+.skills-card h3 svg { width: 32px; height: 28px; flex: 0 0 32px; color: #56775B; }
+.skills-inventory { width: 100%; max-width: 270px; margin-inline: auto; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px; padding: 7px; background: var(--slot-dark); border: 2px solid var(--slot-edge); box-shadow: inset 2px 2px 0 #ffffff80, inset -2px -2px 0 #303F3433; }
+.skill-slot { position: relative; min-width: 0; aspect-ratio: 1; margin: 0; background: var(--slot-bg); border: 2px solid var(--slot-edge); box-shadow: inset 3px 3px 0 #303F3429, inset -3px -3px 0 #ffffffa0; }
+.skill-slot summary { display: grid; place-items: center; width: 100%; height: 100%; cursor: pointer; list-style: none; position: relative; }
+.skill-slot summary::-webkit-details-marker { display: none; }
+.skill-slot summary::marker { content: ""; }
+.skill-slot summary img, .skill-slot summary svg { width: 58%; height: 58%; object-fit: contain; position: absolute; }
+.skill-fallback { font: 10px/1.2 Arial,sans-serif; text-align: center; color: #303F34; overflow-wrap: anywhere; max-width: 90%; }
+.skill-slot summary img, .skill-slot summary svg { background: var(--slot-bg); }
+.skill-slot summary:focus-visible { outline: 2px solid #303F34; outline-offset: -4px; }
+.skill-tip { display: none; position: absolute; z-index: 5; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: 150px; padding: 10px; background: #FFFCF5; border: 1px solid #56775B; box-shadow: 3px 3px 0 #A8BE91; color: #303F34; font: 12px/1.5 Arial,sans-serif; overflow-wrap: anywhere; }
+.skill-tip strong, .skill-tip span { display: block; }
+.skill-tip strong { margin-bottom: 4px; }
+.skill-slot[open] .skill-tip { display: block; }
+
+.skill-slot:first-child .skill-tip { left: 0; transform: none; }
+.skill-slot:last-child .skill-tip { left: auto; right: 0; transform: none; }
+.skills-card .skills-names { margin: auto 0 0; text-align: center; color: #56775B; font: 14px/1.6 Arial,sans-serif; }
+.skills-toolbox { margin: 40px auto 0; text-align: center; color: #56775B; }
+.skills-toolbox svg { width: 110px; height: auto; display: block; margin: 0 auto 10px; }
+.skills-toolbox p { margin: 0; font: italic 15px/1.6 Georgia,serif; }
+@media (max-width: 760px) { .skills-grid { grid-template-columns: 1fr; gap: 20px; } .skills-card { padding: 18px; } }
+@media (max-width: 380px) { .skills-card { padding: 12px; } .skills-card h3 { font-size: 19px; } .skill-tip { width: 120px; } }
+
+.skill-slot summary .skill-fallback { position: absolute; font-size: 9px; bottom: 4px; opacity: 0; }
+.skill-slot summary img, .skill-slot summary svg { background: transparent; }
+.skill-slot[open] { z-index: 6; }
+
+#skills .skills-toolbox { display:flex; flex-direction:column; align-items:center; gap:12px; margin:48px auto 0; width:100%; }
+#skills .skills-toolbox p { width:100%; max-width:none; margin:0 auto; text-align:center; }
+.skill-slot:hover { z-index:7; }
+@media (max-width:760px) { #skills { max-width:480px; } }
