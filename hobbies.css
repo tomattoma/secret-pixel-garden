@@ -1,0 +1,52 @@
+/* Shared navigation and Hobbies & Life — v0.9.1 */
+.navigation > a[aria-current="page"], .dropdown summary[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 7px;
+    text-decoration-color: var(--green);
+}
+.hobbies-page .hobbies-hero {
+    position: relative; isolation: isolate; overflow: hidden;
+    padding: 64px 24px 38px; text-align: center;
+}
+.hobbies-page .hobbies-hero .cloud { animation: none; }
+.hobbies-page .hobbies-intro {
+    position: relative; z-index: 1; width: 100%; max-width: 760px; margin: 0 auto;
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+}
+.hobbies-page .hobbies-flowers { display: block; width: 118px; height: auto; }
+.hobbies-page .hobbies-intro p {
+    display: block; width: 100%; max-width: none; margin: 0 auto; padding: 0;
+    text-align: center; color: var(--green);
+}
+.hobbies-page .hobbies-intro .hobbies-eyebrow {
+    font: 11px/1.6 monospace; letter-spacing: 2px;
+}
+.hobbies-page .hobbies-intro h1 {
+    font-size: clamp(32px, 5vw, 48px); line-height: 1.2; margin: 0;
+    text-align: center; text-wrap: balance;
+}
+.hobbies-page .hobbies-intro .hobbies-description {
+    max-width: 540px; font-size: 15px; line-height: 1.8;
+}
+.hobbies-page .hobbies-intro .hobbies-welcome { font: italic 16px/1.7 Georgia, serif; }
+.hobbies-page .hobbies-down {
+    display: grid; place-items: center; width: 44px; height: 44px;
+    font-size: 28px; line-height: 1; color: var(--green);
+}
+.hobbies-page .hobbies-interests {
+    border-top: 1px solid var(--sage); width: calc(100% - 48px);
+    scroll-margin-top: calc(var(--navbar-height, 90px) + 16px);
+}
+.hobbies-page .hobbies-interests .section-label {
+    width: 100%; max-width: none; margin: 0 auto 12px; text-align: center;
+}
+@media (max-width: 700px) {
+    .hobbies-page .hobbies-hero { padding: 42px 20px 24px; }
+    .hobbies-page .hobbies-hero .cloud { opacity: .3; width: 70px; height: 26px; }
+    .hobbies-page .hobbies-hero .cloud-one { left: 2%; top: 8%; }
+    .hobbies-page .hobbies-hero .cloud-two { right: 2%; top: 16%; }
+    .hobbies-page .hobbies-interests { width: calc(100% - 32px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    html:has(.hobbies-page) { scroll-behavior: auto; }
+}
