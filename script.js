@@ -1,7 +1,7 @@
 
 // =====================================
 // SECRET PIXEL GARDEN
-// Version 0.4
+// Version 0.5
 // =====================================
 
 
@@ -17,8 +17,6 @@ const dropdownLinks = document.querySelectorAll(
 
 if (dropdown) {
 
-    // Close menu after selecting a section.
-
     dropdownLinks.forEach((link) => {
 
         link.addEventListener("click", () => {
@@ -27,8 +25,6 @@ if (dropdown) {
 
     });
 
-    // Close menu when clicking outside.
-
     document.addEventListener("click", (event) => {
 
         if (!dropdown.contains(event.target)) {
@@ -36,8 +32,6 @@ if (dropdown) {
         }
 
     });
-
-    // Close menu using Escape.
 
     document.addEventListener("keydown", (event) => {
 
@@ -143,6 +137,7 @@ if (chibiImage && characterPlaceholder) {
 // =====================================
 
 const characterPath = "assets/images/characters/";
+
 const reactions = [
     ["wave", "Hiii! Nice to see you! ♡"],
     ["shy", "Aww, you're making me blush!"],
@@ -152,17 +147,27 @@ const reactions = [
 ];
 
 const sprites = new Map();
+
 for (const pose of ["idle", ...reactions.map(r => r[0])]) {
+
     const image = new Image();
+
     image.src = characterPath + pose + ".png";
+
     sprites.set(pose, image);
+
 }
 
 function setPose(pose) {
+
     const image = sprites.get(pose);
+
     if (chibiImage && image?.complete && image.naturalWidth) {
+
         chibiImage.src = image.src;
+
     }
+
 }
 
 let reactionIndex = 0;
@@ -170,54 +175,104 @@ let reactionTimer;
 let bounceTimer;
 let lastSecret = false;
 
+
 function scatterHearts() {
+
     if (reducedMotion.matches) return;
+
     const area = characterButton.closest(".character-area");
+
     if (!area) return;
+
     area.querySelectorAll(".pixel-heart").forEach(el => el.remove());
+
     for (let i = 0; i < 5; i++) {
+
         const heart = document.createElement("span");
+
         heart.className = "pixel-heart";
+
         heart.setAttribute("aria-hidden", "true");
+
         heart.textContent = i % 2 ? "♡" : "♥";
+
         heart.style.setProperty("--dx", `${(i - 2) * 30}px`);
+
         heart.style.animationDelay = `${i * 70}ms`;
+
         area.appendChild(heart);
+
         setTimeout(() => heart.remove(), 1500);
+
     }
+
 }
 
+
 if (characterButton && characterReaction) {
+
     characterButton.addEventListener("click", () => {
+
         const secret = !lastSecret && Math.random() < 0.05;
+
         lastSecret = secret;
+
         let pose, message;
+
         if (secret) {
-            [pose, message] = ["wink", "Hehe, you really like clicking me, huh? ♡"];
+
+            [pose, message] = [
+                "wink",
+                "Hehe, you really like clicking me, huh? ♡"
+            ];
+
         } else {
+
             [pose, message] = reactions[reactionIndex];
+
             reactionIndex = (reactionIndex + 1) % reactions.length;
+
         }
+
         setPose(pose);
+
         characterReaction.textContent = message;
+
         characterReaction.classList.add("visible");
+
         clearTimeout(reactionTimer);
+
         reactionTimer = setTimeout(() => {
+
             characterReaction.classList.remove("visible");
+
             setPose("idle");
+
         }, 3000);
 
+
         if (!reducedMotion.matches) {
+
             scatterHearts();
+
             characterButton.classList.remove("is-happy");
+
             void characterButton.offsetWidth;
+
             characterButton.classList.add("is-happy");
+
             clearTimeout(bounceTimer);
+
             bounceTimer = setTimeout(() => {
+
                 characterButton.classList.remove("is-happy");
+
             }, 500);
+
         }
+
     });
+
 }
 
 
@@ -246,7 +301,6 @@ if (dialogueText && dialogueNext && aboutSection) {
     let typingStarted = false;
     let typingFinished = false;
 
-    // Separate visual layer for animation.
 
     const visualLayer = document.createElement("div");
 
@@ -268,8 +322,6 @@ if (dialogueText && dialogueNext && aboutSection) {
     });
 
 
-    // Finish typing and display original text.
-
     function finishTyping() {
 
         typingFinished = true;
@@ -284,8 +336,6 @@ if (dialogueText && dialogueNext && aboutSection) {
 
     }
 
-
-    // Display one character at a time.
 
     function typeCharacter() {
 
@@ -329,8 +379,6 @@ if (dialogueText && dialogueNext && aboutSection) {
     }
 
 
-    // Start the animation once.
-
     function startTyping() {
 
         if (typingStarted || typingFinished) return;
@@ -356,15 +404,11 @@ if (dialogueText && dialogueNext && aboutSection) {
     }
 
 
-    // Skip animation using the dialogue arrow.
-
     dialogueNext.addEventListener(
         "click",
         finishTyping
     );
 
-
-    // Start typing when dialogue enters the viewport.
 
     if (
         "IntersectionObserver" in window &&
@@ -400,8 +444,6 @@ if (dialogueText && dialogueNext && aboutSection) {
     }
 
 
-    // Respect accessibility preferences.
-
     reducedMotion.addEventListener("change", event => {
 
         if (event.matches) {
@@ -416,7 +458,205 @@ if (dialogueText && dialogueNext && aboutSection) {
 
 
 // =====================================
+// EDUCATION & LANGUAGES
+// =====================================
+
+const educationSection = document.querySelector("#education");
+
+
+// Update language descriptions.
+
+const kazakhDescription = document.querySelector(
+    ".kazakh-card .language-info p"
+);
+
+const russianDescription = document.querySelector(
+    ".russian-card .language-info p"
+);
+
+const russianLevel = document.querySelector(
+    ".russian-card .language-level"
+);
+
+if (kazakhDescription) {
+
+    kazakhDescription.textContent =
+        "My native language and an important part of my cultural identity.";
+
+}
+
+if (russianDescription) {
+
+    russianDescription.textContent =
+        "Growing up bilingual in Kazakhstan, I have spoken Russian since childhood.";
+
+}
+
+if (russianLevel) {
+
+    russianLevel.textContent = "Native-level fluency";
+
+}
+
+
+// Load additional education styles.
+
+if (educationSection) {
+
+    const effectsStylesheet = document.createElement("link");
+
+    effectsStylesheet.rel = "stylesheet";
+
+    effectsStylesheet.href = "education-effects.css";
+
+    document.head.appendChild(effectsStylesheet);
+
+
+    effectsStylesheet.addEventListener("load", () => {
+
+        initializeEducationReveal();
+
+    }, { once: true });
+
+}
+
+
+// =====================================
+// EDUCATION SCROLL REVEAL
+// =====================================
+
+function initializeEducationReveal() {
+
+    if (
+        !educationSection ||
+        reducedMotion.matches ||
+        !("IntersectionObserver" in window)
+    ) {
+
+        return;
+
+    }
+
+
+    const journeyCard = educationSection.querySelector(
+        ".education-journey-card"
+    );
+
+    const learningCards = Array.from(
+        educationSection.querySelectorAll(".learning-card")
+    );
+
+    const languageCards = Array.from(
+        educationSection.querySelectorAll(".language-card")
+    );
+
+
+    const revealElements = [];
+
+
+    if (journeyCard) {
+
+        journeyCard.classList.add("journey-reveal");
+
+        revealElements.push(journeyCard);
+
+    }
+
+
+    learningCards.forEach((card, index) => {
+
+        card.classList.add("card-reveal");
+
+        card.style.setProperty(
+            "--reveal-delay",
+            `${index * 110}ms`
+        );
+
+        revealElements.push(card);
+
+    });
+
+
+    languageCards.forEach((card, index) => {
+
+        card.classList.add("card-reveal");
+
+        card.style.setProperty(
+            "--reveal-delay",
+            `${index * 120}ms`
+        );
+
+        revealElements.push(card);
+
+    });
+
+
+    const revealObserver = new IntersectionObserver(
+
+        (entries, observer) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("is-revealed");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0.08,
+            rootMargin: "0px 0px -15px 0px"
+        }
+
+    );
+
+
+    revealElements.forEach(element => {
+
+        revealObserver.observe(element);
+
+        // Keep keyboard navigation accessible.
+
+        element.addEventListener("focusin", () => {
+
+            element.classList.add("is-revealed");
+
+            revealObserver.unobserve(element);
+
+        });
+
+    });
+
+
+    // Disable animation if accessibility preferences change.
+
+    reducedMotion.addEventListener("change", event => {
+
+        if (event.matches) {
+
+            revealElements.forEach(element => {
+
+                element.classList.add("is-revealed");
+
+            });
+
+            revealObserver.disconnect();
+
+        }
+
+    });
+
+}
+
+
+// =====================================
 // WEBSITE READY
 // =====================================
 
-console.log("Secret Pixel Garden — v0.4 ♡");
+console.log("Secret Pixel Garden — v0.5 ♡");

@@ -1,0 +1,298 @@
+
+/* =====================================
+   SECRET PIXEL GARDEN
+   EDUCATION EFFECTS
+   Version 0.5
+   ===================================== */
+
+
+/* =====================================
+   LANGUAGES — ALIGNMENT FIX
+   ===================================== */
+
+.languages-section .languages-heading {
+    width: 100%;
+    text-align: center;
+}
+
+.languages-section .languages-heading h3 {
+    width: 100%;
+    text-align: center;
+}
+
+.languages-section .languages-heading p {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+    padding: 0;
+    text-align: center;
+}
+
+
+/* Keep language cards equally sized. */
+
+.languages-grid .language-info {
+    flex: 1;
+}
+
+.languages-grid .language-info p {
+    width: 100%;
+    max-width: 185px;
+    margin: 14px auto 0;
+    text-align: center;
+    line-height: 1.7;
+}
+
+.languages-grid .language-level {
+    max-width: 100%;
+    text-align: center;
+}
+
+
+/* =====================================
+   EDUCATIONAL JOURNEY — FRAME REVEAL
+   ===================================== */
+
+.education-journey-card.journey-reveal {
+    opacity: 0;
+}
+
+.education-journey-card.journey-reveal.is-revealed {
+    opacity: 1;
+    animation: journeyFrameReveal 650ms ease both;
+}
+
+@keyframes journeyFrameReveal {
+
+    from {
+        opacity: 0;
+        clip-path: inset(0 100% -8px 0);
+    }
+
+    to {
+        opacity: 1;
+        clip-path: inset(0 -8px -8px 0);
+    }
+
+}
+
+
+/* =====================================
+   TIMELINE — CONNECTING LINE
+   ===================================== */
+
+.journey-reveal .timeline-step:not(:last-child)::before {
+    transform: scaleY(0);
+    transform-origin: top center;
+}
+
+.journey-reveal.is-revealed
+.timeline-step:not(:last-child)::before {
+    animation: timelineLineDraw 420ms ease both;
+}
+
+.journey-reveal.is-revealed
+.timeline-step:nth-child(1)::before {
+    animation-delay: 450ms;
+}
+
+.journey-reveal.is-revealed
+.timeline-step:nth-child(2)::before {
+    animation-delay: 800ms;
+}
+
+@keyframes timelineLineDraw {
+
+    from {
+        transform: scaleY(0);
+    }
+
+    to {
+        transform: scaleY(1);
+    }
+
+}
+
+
+/* =====================================
+   TIMELINE — STEP REVEAL
+   ===================================== */
+
+.journey-reveal .timeline-marker,
+.journey-reveal .timeline-content {
+    opacity: 0;
+}
+
+.journey-reveal.is-revealed .timeline-marker {
+    animation: timelineMarkerReveal 450ms ease both;
+}
+
+.journey-reveal.is-revealed .timeline-content {
+    animation: timelineTextReveal 500ms ease both;
+}
+
+
+/* First milestone */
+
+.journey-reveal.is-revealed
+.timeline-step:nth-child(1) .timeline-marker {
+    animation-delay: 300ms;
+}
+
+.journey-reveal.is-revealed
+.timeline-step:nth-child(1) .timeline-content {
+    animation-delay: 350ms;
+}
+
+
+/* Second milestone */
+
+.journey-reveal.is-revealed
+.timeline-step:nth-child(2) .timeline-marker {
+    animation-delay: 650ms;
+}
+
+.journey-reveal.is-revealed
+.timeline-step:nth-child(2) .timeline-content {
+    animation-delay: 700ms;
+}
+
+
+/* Third milestone */
+
+.journey-reveal.is-revealed
+.timeline-step:nth-child(3) .timeline-marker {
+    animation-delay: 1000ms;
+}
+
+.journey-reveal.is-revealed
+.timeline-step:nth-child(3) .timeline-content {
+    animation-delay: 1050ms;
+}
+
+
+@keyframes timelineMarkerReveal {
+
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+@keyframes timelineTextReveal {
+
+    from {
+        opacity: 0;
+        transform: translateX(-9px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+
+/* =====================================
+   DECORATIVE PIXEL PLANT
+   ===================================== */
+
+.journey-reveal .journey-decoration {
+    opacity: 0;
+}
+
+.journey-reveal.is-revealed .journey-decoration {
+    animation: gardenPlantReveal 750ms ease both;
+    animation-delay: 1100ms;
+}
+
+@keyframes gardenPlantReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =====================================
+   LEARNING & LANGUAGE CARDS
+   ===================================== */
+
+.card-reveal {
+    opacity: 0;
+    transform: translateY(14px);
+}
+
+.card-reveal.is-revealed {
+    opacity: 1;
+    transform: none;
+
+    animation: educationCardReveal 650ms ease backwards;
+
+    animation-delay: var(--reveal-delay, 0ms);
+}
+
+@keyframes educationCardReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =====================================
+   KEYBOARD ACCESSIBILITY
+   ===================================== */
+
+.card-reveal:focus-within {
+    opacity: 1;
+    transform: none;
+    animation: none;
+}
+
+
+/* =====================================
+   REDUCED MOTION
+   ===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .education-journey-card.journey-reveal,
+    .education-journey-card.journey-reveal.is-revealed,
+    .journey-reveal .timeline-marker,
+    .journey-reveal .timeline-content,
+    .journey-reveal .journey-decoration,
+    .journey-reveal .timeline-step::before,
+    .card-reveal,
+    .card-reveal.is-revealed {
+
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        clip-path: none !important;
+
+    }
+
+}
