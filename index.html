@@ -14,6 +14,8 @@
 
 <body>
 
+    <!-- NAVIGATION -->
+
     <header class="navbar">
 
         <nav class="navigation" aria-label="Main navigation">
@@ -49,9 +51,9 @@
 
     <main>
 
-        <section class="hero" id="home">
+        <!-- WELCOME SECTION -->
 
-            <!-- Decorative pixel garden -->
+        <section class="hero" id="home">
 
             <div class="garden" aria-hidden="true">
 
@@ -66,8 +68,6 @@
                 <div class="flower flower-six"></div>
 
             </div>
-
-            <!-- Welcome window -->
 
             <div class="retro-window">
 
@@ -102,32 +102,131 @@
 
         </section>
 
-        <!-- Sections for our next iterations -->
+        <!-- ABOUT ME -->
 
-        <section class="content-section" id="about">
-            <h2>A little about me</h2>
+        <section class="content-section about-section" id="about">
 
-            <p>Hi, my name is Tomiris!</p>
+            <div class="section-heading">
 
-            <p>
-                I'm a third-year Information Systems student
-                at Kazakh-British Technical University.
-                I enjoy learning languages and exploring new things.
-                I hope you enjoy my little world!
-            </p>
+                <p class="section-label">
+                    01 — MEET THE GARDENER
+                </p>
+
+                <h2>A little about me</h2>
+
+            </div>
+
+            <div class="about-layout">
+
+                <!-- CHARACTER -->
+
+                <div class="character-area">
+
+                    <div class="character-reaction"
+                         id="character-reaction"
+                         role="status">
+                    </div>
+
+                    <button class="character-button"
+                            id="character-button"
+                            type="button"
+                            aria-label="Say hello to Tomiris">
+
+                        <img
+                            src="assets/images/characters/chibi.png"
+                            alt="Tomiris as a chibi character"
+                            class="chibi-image"
+                            id="chibi-image"
+                            hidden
+                        >
+
+                        <span class="character-placeholder"
+                              id="character-placeholder">
+
+                            <span class="placeholder-flower">✿</span>
+
+                            <span>Character coming soon...</span>
+
+                        </span>
+
+                    </button>
+
+                    <span class="character-hint">
+                        click me ♡
+                    </span>
+
+                </div>
+
+                <!-- DIALOGUE WINDOW -->
+
+                <div class="dialogue-window">
+
+                    <span class="dialogue-name">
+                        Tomiris
+                    </span>
+
+                    <h3>Hi! Nice to meet you ♡</h3>
+
+                    <div class="dialogue-text" id="dialogue-text">
+
+                        <p>
+                            I'm a third-year Information Systems
+                            student at Kazakh-British Technical
+                            University (KBTU).
+                        </p>
+
+                        <p>
+                            I love learning languages, exploring
+                            new things and finding little ways
+                            to grow every day.
+                        </p>
+
+                        <p>
+                            This website is a little collection
+                            of my interests, experiences,
+                            achievements and dreams.
+                        </p>
+
+                        <p>
+                            I hope you enjoy my website hehe!
+                        </p>
+
+                    </div>
+
+                    <button class="dialogue-next"
+                            id="dialogue-next"
+                            type="button"
+                            aria-label="Show full dialogue"
+                            title="Show full dialogue"
+                            hidden>
+                        ▼
+                    </button>
+
+                </div>
+
+            </div>
+
         </section>
+
+        <!-- EDUCATION -->
 
         <section class="content-section" id="education">
             <h2>Education & Learning</h2>
         </section>
 
+        <!-- SKILLS -->
+
         <section class="content-section" id="skills">
             <h2>Skills & Tools</h2>
         </section>
 
+        <!-- MILESTONES -->
+
         <section class="content-section" id="milestones">
             <h2>My Milestones</h2>
         </section>
+
+        <!-- PROJECTS -->
 
         <section class="content-section" id="projects">
             <h2>My Projects</h2>

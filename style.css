@@ -1,8 +1,8 @@
 
-/* =========================
+/* =====================================
    SECRET PIXEL GARDEN
-   Version 0.2
-   ========================= */
+   Version 0.3
+   ===================================== */
 
 :root {
     --cream: #F6F3E9;
@@ -15,7 +15,9 @@
     --window: #FFFCF5;
 }
 
-/* BASE */
+/* =====================================
+   BASE STYLES
+   ===================================== */
 
 * {
     box-sizing: border-box;
@@ -43,14 +45,27 @@ select {
     font: inherit;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 a:focus-visible,
 summary:focus-visible,
-select:focus-visible {
+select:focus-visible,
+button:focus-visible {
     outline: 2px solid var(--green);
     outline-offset: 5px;
 }
 
-/* NAVIGATION */
+h1,
+h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+}
+
+/* =====================================
+   NAVIGATION
+   ===================================== */
 
 .navbar {
     position: sticky;
@@ -140,15 +155,20 @@ select:focus-visible {
 
 .language-switcher select {
     padding: 6px 10px;
+
     border: 1px solid var(--matcha);
     border-radius: 4px;
+
     background: transparent;
     color: var(--green);
+
     font-size: 13px;
     cursor: pointer;
 }
 
-/* HERO */
+/* =====================================
+   HERO SECTION
+   ===================================== */
 
 .hero {
     position: relative;
@@ -218,12 +238,6 @@ select:focus-visible {
     color: var(--green);
 }
 
-h1,
-h2 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-weight: normal;
-}
-
 .window-content h1 {
     margin: 0 0 15px;
 
@@ -237,6 +251,7 @@ h2 {
 
 .hero-description {
     margin: 0;
+
     color: var(--green);
     font-size: 13px;
     line-height: 1.7;
@@ -266,7 +281,9 @@ h2 {
     box-shadow: 3px 3px 0 var(--sage);
 }
 
-/* PIXEL GARDEN */
+/* =====================================
+   PIXEL GARDEN
+   ===================================== */
 
 .garden {
     position: absolute;
@@ -336,10 +353,9 @@ h2 {
     ) center bottom / 6px 58px no-repeat;
 
     transform-origin: bottom center;
+
     animation: flower-sway 5s ease-in-out infinite;
 }
-
-/* Flower head */
 
 .flower::before {
     content: "";
@@ -378,8 +394,6 @@ h2 {
 
     box-shadow: inset 0 0 0 1px #D4A1AA;
 }
-
-/* Flower center and leaves */
 
 .flower::after {
     content: "";
@@ -442,7 +456,9 @@ h2 {
     animation-delay: -2s;
 }
 
-/* CONTENT SECTIONS */
+/* =====================================
+   GENERAL CONTENT SECTIONS
+   ===================================== */
 
 .content-section {
     max-width: 1100px;
@@ -462,7 +478,271 @@ h2 {
     line-height: 1.8;
 }
 
-/* ANIMATIONS */
+/* =====================================
+   ABOUT ME
+   ===================================== */
+
+.about-section {
+    max-width: 1000px;
+    padding-top: 90px;
+    padding-bottom: 110px;
+}
+
+/* SECTION HEADING */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-heading .section-label {
+    max-width: none;
+    margin: 0 0 12px;
+
+    color: var(--green);
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-size: clamp(30px, 4vw, 42px);
+}
+
+/* TWO-COLUMN LAYOUT */
+
+.about-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.8fr)
+        minmax(0, 1.5fr);
+
+    align-items: center;
+    gap: 45px;
+}
+
+/* CHARACTER AREA */
+
+.character-area {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 0;
+    padding: 25px 15px 15px;
+
+    background: rgba(223, 232, 214, 0.35);
+
+    border: 1px dashed var(--matcha);
+    border-radius: 6px;
+}
+
+.character-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 260px;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.chibi-image {
+    display: block;
+
+    width: 100%;
+    max-width: 240px;
+    height: 280px;
+
+    object-fit: contain;
+
+    transition: transform 0.3s ease;
+}
+
+.character-button:hover .chibi-image {
+    transform: translateY(-5px);
+}
+
+/* TEMPORARY CHARACTER PLACEHOLDER */
+
+.character-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    width: 100%;
+    min-height: 260px;
+
+    color: var(--green);
+    font-family: monospace;
+    font-size: 11px;
+    text-align: center;
+}
+
+.placeholder-flower {
+    color: var(--pink);
+    font-size: 65px;
+    line-height: 1;
+}
+
+.character-hint {
+    margin-top: 12px;
+
+    color: var(--green);
+    font-family: monospace;
+    font-size: 11px;
+}
+
+/* CHARACTER REACTION */
+
+.character-reaction {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    z-index: 3;
+
+    max-width: 95%;
+    width: max-content;
+    padding: 8px 14px;
+
+    background: var(--window);
+    border: 1px solid var(--matcha);
+    border-radius: 4px;
+
+    color: var(--green);
+    font-size: 12px;
+    text-align: center;
+
+    opacity: 0;
+    transform: translate(-50%, 8px);
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+
+    pointer-events: none;
+}
+
+.character-reaction.visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* DIALOGUE WINDOW */
+
+.dialogue-window {
+    position: relative;
+    min-width: 0;
+
+    padding: 36px 30px 40px;
+
+    background: var(--window);
+    border: 1px solid var(--matcha);
+    border-radius: 5px;
+
+    box-shadow: 5px 5px 0 var(--sage);
+}
+
+.dialogue-name {
+    position: absolute;
+    top: -14px;
+    left: 24px;
+
+    padding: 4px 17px;
+
+    background: var(--matcha);
+    border: 1px solid var(--green);
+    border-radius: 3px;
+
+    color: var(--text);
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.dialogue-window h3 {
+    margin: 0 0 20px;
+
+    color: var(--text);
+    font-family: Georgia, serif;
+    font-size: clamp(20px, 2.5vw, 25px);
+    font-weight: normal;
+    line-height: 1.4;
+}
+
+.dialogue-text {
+    color: var(--green);
+    overflow-wrap: break-word;
+}
+
+.dialogue-text p {
+    margin: 0 0 15px;
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.dialogue-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* TYPEWRITER EFFECT */
+
+.typing-visual {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.dialogue-text.is-typing {
+    position: relative;
+}
+
+.dialogue-text.is-typing > p {
+    color: transparent;
+}
+
+.typing-visual p {
+    min-height: 1.8em;
+}
+
+/* DIALOGUE ARROW */
+
+.dialogue-next {
+    position: absolute;
+    right: 15px;
+    bottom: 10px;
+
+    padding: 5px;
+
+    background: transparent;
+    border: none;
+
+    color: var(--green);
+    font-size: 12px;
+    cursor: pointer;
+
+    animation: dialogue-blink 1.5s ease infinite;
+}
+
+/* CHARACTER BOUNCE */
+
+.character-button.is-happy {
+    animation: character-bounce 0.5s ease;
+}
+
+/* =====================================
+   ANIMATIONS
+   ===================================== */
 
 @keyframes window-appear {
     from {
@@ -496,7 +776,29 @@ h2 {
     }
 }
 
-/* RESPONSIVE DESIGN */
+@keyframes dialogue-blink {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+@keyframes character-bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+   ===================================== */
 
 @media (max-width: 700px) {
 
@@ -550,9 +852,51 @@ h2 {
         padding: 60px 24px;
         scroll-margin-top: 140px;
     }
+
+    .about-section {
+        padding-top: 60px;
+        padding-bottom: 70px;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .about-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 35px;
+    }
+
+    .character-area {
+        width: 100%;
+        max-width: 250px;
+        margin: 0 auto;
+    }
+
+    .character-button {
+        min-height: 200px;
+    }
+
+    .chibi-image {
+        height: 220px;
+    }
+
+    .character-placeholder {
+        min-height: 200px;
+    }
+
+    .dialogue-window {
+        padding: 32px 22px 38px;
+    }
+
+    .dialogue-text p {
+        font-size: 14px;
+    }
 }
 
-/* ACCESSIBILITY */
+/* =====================================
+   ACCESSIBILITY
+   ===================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
