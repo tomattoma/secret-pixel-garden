@@ -1,7 +1,7 @@
 
 // =====================================
 // SECRET PIXEL GARDEN
-// Version 0.3
+// Version 0.4
 // =====================================
 
 
@@ -142,61 +142,82 @@ if (chibiImage && characterPlaceholder) {
 // CHARACTER INTERACTION
 // =====================================
 
-const characterMessages = [
-
-    "Hello! ♡",
-    "Hehe!",
-    "Nice to see you!",
-    "You found me!",
-    "Have a lovely day!",
-    "Keep growing ♡"
-
+const characterPath = "assets/images/characters/";
+const reactions = [
+    ["wave", "Hiii! Nice to see you! ♡"],
+    ["shy", "Aww, you're making me blush!"],
+    ["heart", "Sending you a little love ♡"],
+    ["wink", "Hehe, you found me!"],
+    ["flowers", "A little flower for you! ✿"]
 ];
+
+const sprites = new Map();
+for (const pose of ["idle", ...reactions.map(r => r[0])]) {
+    const image = new Image();
+    image.src = characterPath + pose + ".png";
+    sprites.set(pose, image);
+}
+
+function setPose(pose) {
+    const image = sprites.get(pose);
+    if (chibiImage && image?.complete && image.naturalWidth) {
+        chibiImage.src = image.src;
+    }
+}
 
 let reactionIndex = 0;
 let reactionTimer;
 let bounceTimer;
+let lastSecret = false;
+
+function scatterHearts() {
+    if (reducedMotion.matches) return;
+    const area = characterButton.closest(".character-area");
+    if (!area) return;
+    area.querySelectorAll(".pixel-heart").forEach(el => el.remove());
+    for (let i = 0; i < 5; i++) {
+        const heart = document.createElement("span");
+        heart.className = "pixel-heart";
+        heart.setAttribute("aria-hidden", "true");
+        heart.textContent = i % 2 ? "♡" : "♥";
+        heart.style.setProperty("--dx", `${(i - 2) * 30}px`);
+        heart.style.animationDelay = `${i * 70}ms`;
+        area.appendChild(heart);
+        setTimeout(() => heart.remove(), 1500);
+    }
+}
 
 if (characterButton && characterReaction) {
-
     characterButton.addEventListener("click", () => {
-
-        characterReaction.textContent =
-            characterMessages[reactionIndex];
-
-        reactionIndex =
-            (reactionIndex + 1) % characterMessages.length;
-
+        const secret = !lastSecret && Math.random() < 0.05;
+        lastSecret = secret;
+        let pose, message;
+        if (secret) {
+            [pose, message] = ["wink", "Hehe, you really like clicking me, huh? ♡"];
+        } else {
+            [pose, message] = reactions[reactionIndex];
+            reactionIndex = (reactionIndex + 1) % reactions.length;
+        }
+        setPose(pose);
+        characterReaction.textContent = message;
         characterReaction.classList.add("visible");
-
         clearTimeout(reactionTimer);
-
         reactionTimer = setTimeout(() => {
-
             characterReaction.classList.remove("visible");
-
-        }, 2500);
+            setPose("idle");
+        }, 3000);
 
         if (!reducedMotion.matches) {
-
+            scatterHearts();
             characterButton.classList.remove("is-happy");
-
             void characterButton.offsetWidth;
-
             characterButton.classList.add("is-happy");
-
             clearTimeout(bounceTimer);
-
             bounceTimer = setTimeout(() => {
-
                 characterButton.classList.remove("is-happy");
-
             }, 500);
-
         }
-
     });
-
 }
 
 
@@ -398,4 +419,4 @@ if (dialogueText && dialogueNext && aboutSection) {
 // WEBSITE READY
 // =====================================
 
-console.log("Secret Pixel Garden — v0.3 ♡");
+console.log("Secret Pixel Garden — v0.4 ♡");
