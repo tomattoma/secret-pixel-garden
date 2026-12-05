@@ -1,0 +1,569 @@
+
+/* =========================
+   SECRET PIXEL GARDEN
+   Version 0.2
+   ========================= */
+
+:root {
+    --cream: #F6F3E9;
+    --sage: #DFE8D6;
+    --matcha: #A8BE91;
+    --green: #56775B;
+    --pink: #E4B0BA;
+    --lavender: #DAD5EA;
+    --text: #303F34;
+    --window: #FFFCF5;
+}
+
+/* BASE */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+select {
+    font: inherit;
+}
+
+a:focus-visible,
+summary:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 5px;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 72px;
+    padding: 16px 6%;
+
+    background: var(--cream);
+    border-bottom: 1px solid var(--sage);
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+.navigation > a,
+.dropdown summary {
+    font-size: 14px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.navigation > a:hover,
+.dropdown summary:hover {
+    color: var(--green);
+}
+
+/* HOME DROPDOWN */
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown summary {
+    list-style: none;
+}
+
+.dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.arrow {
+    display: inline-block;
+    margin-left: 4px;
+    transition: transform 0.2s ease;
+}
+
+.dropdown[open] .arrow {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 18px);
+    left: -15px;
+
+    width: 220px;
+    padding: 8px;
+
+    background: var(--window);
+    border: 1px solid var(--matcha);
+    border-radius: 5px;
+
+    box-shadow: 4px 4px 0 var(--sage);
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 3px;
+    font-size: 13px;
+}
+
+.dropdown-menu a:hover {
+    background: var(--sage);
+}
+
+/* LANGUAGE SWITCHER */
+
+.language-switcher select {
+    padding: 6px 10px;
+    border: 1px solid var(--matcha);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--green);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+
+    min-height: calc(100svh - 72px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 60px 24px 100px;
+    overflow: hidden;
+}
+
+/* RETRO WINDOW */
+
+.retro-window {
+    position: relative;
+    z-index: 2;
+
+    width: 540px;
+    max-width: 100%;
+
+    background: var(--window);
+    border: 1.5px solid var(--green);
+    border-radius: 5px;
+
+    box-shadow: 7px 7px 0 var(--sage);
+    overflow: hidden;
+
+    animation: window-appear 0.8s ease both;
+}
+
+.window-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 10px 15px;
+
+    background: var(--sage);
+    border-bottom: 1px solid var(--green);
+
+    font-family: monospace;
+    font-size: 12px;
+    color: var(--green);
+}
+
+.window-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+}
+
+.window-content {
+    padding: 36px 24px 40px;
+    text-align: center;
+}
+
+.eyebrow {
+    margin: 0 0 18px;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--green);
+}
+
+h1,
+h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+}
+
+.window-content h1 {
+    margin: 0 0 15px;
+
+    font-size: clamp(25px, 3vw, 39px);
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+
+    overflow-wrap: break-word;
+    text-wrap: balance;
+}
+
+.hero-description {
+    margin: 0;
+    color: var(--green);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.explore-button {
+    display: inline-block;
+
+    margin-top: 25px;
+    padding: 10px 22px;
+
+    background: var(--matcha);
+    border: 1px solid var(--green);
+    border-radius: 3px;
+
+    font-size: 13px;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.explore-button:hover {
+    background: var(--pink);
+    transform: translateY(-2px);
+    box-shadow: 3px 3px 0 var(--sage);
+}
+
+/* PIXEL GARDEN */
+
+.garden {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* PIXEL CLOUDS */
+
+.cloud {
+    position: absolute;
+
+    width: 150px;
+    height: 54px;
+
+    background: var(--sage);
+    opacity: 0.75;
+
+    clip-path: polygon(
+        0 55%,
+        18% 55%,
+        18% 30%,
+        35% 30%,
+        35% 0,
+        68% 0,
+        68% 30%,
+        85% 30%,
+        85% 55%,
+        100% 55%,
+        100% 100%,
+        0 100%
+    );
+
+    animation: cloud-float 10s ease-in-out infinite;
+}
+
+.cloud-one {
+    top: 15%;
+    left: 9%;
+}
+
+.cloud-two {
+    top: 24%;
+    right: 10%;
+
+    width: 125px;
+    height: 45px;
+
+    animation-delay: -4s;
+}
+
+/* PIXEL FLOWERS */
+
+.flower {
+    --petal: var(--pink);
+
+    position: absolute;
+    bottom: 7%;
+
+    width: 36px;
+    height: 80px;
+
+    background: linear-gradient(
+        var(--matcha),
+        var(--matcha)
+    ) center bottom / 6px 58px no-repeat;
+
+    transform-origin: bottom center;
+    animation: flower-sway 5s ease-in-out infinite;
+}
+
+/* Flower head */
+
+.flower::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 3px;
+
+    width: 30px;
+    height: 30px;
+
+    background: var(--petal);
+
+    clip-path: polygon(
+        33% 0,
+        67% 0,
+        67% 17%,
+        83% 17%,
+        83% 33%,
+        100% 33%,
+        100% 67%,
+        83% 67%,
+        83% 83%,
+        67% 83%,
+        67% 100%,
+        33% 100%,
+        33% 83%,
+        17% 83%,
+        17% 67%,
+        0 67%,
+        0 33%,
+        17% 33%,
+        17% 17%,
+        33% 17%
+    );
+
+    box-shadow: inset 0 0 0 1px #D4A1AA;
+}
+
+/* Flower center and leaves */
+
+.flower::after {
+    content: "";
+
+    position: absolute;
+    top: 10px;
+    left: 13px;
+
+    width: 10px;
+    height: 10px;
+
+    background: #F4E2AC;
+
+    box-shadow:
+        -10px 34px 0 -1px var(--matcha),
+        -6px 40px 0 -1px var(--matcha),
+        10px 25px 0 -1px var(--matcha),
+        6px 31px 0 -1px var(--matcha);
+}
+
+.flower-one {
+    left: 7%;
+    bottom: 8%;
+    scale: 1.1;
+    --petal: var(--lavender);
+}
+
+.flower-two {
+    left: 12%;
+    bottom: 4%;
+    scale: 0.75;
+    animation-delay: -2s;
+}
+
+.flower-three {
+    left: 18%;
+    bottom: 7%;
+    scale: 0.9;
+    animation-delay: -1s;
+}
+
+.flower-four {
+    right: 17%;
+    bottom: 6%;
+    scale: 0.8;
+}
+
+.flower-five {
+    right: 11%;
+    bottom: 3%;
+    scale: 0.7;
+    --petal: var(--lavender);
+    animation-delay: -3s;
+}
+
+.flower-six {
+    right: 6%;
+    bottom: 8%;
+    scale: 1.1;
+    animation-delay: -2s;
+}
+
+/* CONTENT SECTIONS */
+
+.content-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 30px;
+    scroll-margin-top: 90px;
+}
+
+.content-section h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    margin: 0 0 25px;
+}
+
+.content-section p {
+    max-width: 650px;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* ANIMATIONS */
+
+@keyframes window-appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cloud-float {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(15px);
+    }
+}
+
+@keyframes flower-sway {
+    0%, 100% {
+        transform: rotate(-2deg);
+    }
+
+    50% {
+        transform: rotate(2deg);
+    }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        padding: 14px 5%;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .navigation {
+        gap: 18px;
+        flex-wrap: wrap;
+    }
+
+    .navigation > a,
+    .dropdown summary {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 80svh;
+        padding: 90px 20px 110px;
+    }
+
+    .window-content {
+        padding: 30px 18px;
+    }
+
+    .cloud-one {
+        width: 85px;
+        height: 32px;
+        top: 8%;
+    }
+
+    .cloud-two {
+        width: 70px;
+        height: 27px;
+        top: 14%;
+    }
+
+    .flower {
+        scale: 0.65;
+    }
+
+    .flower-three,
+    .flower-four {
+        display: none;
+    }
+
+    .content-section {
+        padding: 60px 24px;
+        scroll-margin-top: 140px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
