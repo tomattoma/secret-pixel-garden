@@ -1,0 +1,54 @@
+/* My Music Corner */
+#music {width:calc(100% - 48px);border-top:1px solid #DFE8D6;scroll-margin-top:100px;color:#303F34}
+#music p {width:100%;max-width:none;margin:0 auto;text-align:center;padding:0}
+#music .music-intro {margin:0 auto 28px;color:#56775B}
+#music .music-window {max-width:680px;margin:auto;background:#FFFCF5;border:1px solid #A8BE91;border-radius:10px;overflow:hidden}
+#music .music-bar {display:flex;justify-content:space-between;padding:12px 16px;background:#DFE8D6;font:12px monospace}
+#music .music-body {padding:24px}
+#music .music-visual {display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+#music .music-deck {position:relative;aspect-ratio:1;background:#DAD5EA;border:1px solid #A8BE91;border-radius:10px;display:grid;place-items:center}
+#music .music-record {width:83%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#303F34 0 5px,#46564b 6px,#303F34 7px)}
+#music .music-disc-label {width:34%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--record-label,#E4B0BA);font-size:32px;color:#303F34}
+#music .music-arm {position:absolute;right:8%;top:9%;height:48%;width:5px;background:#78966F;border-radius:6px;transform:rotate(16deg);transform-origin:top}
+#music .music-arm::before {content:"";position:absolute;top:-5px;left:-5px;width:15px;height:15px;border-radius:50%;background:#56775B}
+#music .music-companion {position:relative;display:grid;justify-items:center;gap:8px}
+#music .music-companion img {width:auto;max-width:100%;height:clamp(120px,22vw,210px);object-fit:contain}
+#music .music-companion p {background:#F6F3E9;border:1px solid #DFE8D6;border-radius:8px;padding:10px;font:italic 14px/1.5 Georgia,serif}
+#music .music-notes {position:absolute;right:5%;top:5%;color:#56775B;font-size:24px}
+#music .music-selection {margin:24px 0 16px;text-align:center;min-height:96px;display:grid;align-content:center;gap:7px}
+#music .music-count {font:11px monospace;color:#56775B}
+#music h3 {font: bold clamp(19px,3vw,26px)/1.3 Georgia,serif;margin:0;overflow-wrap:anywhere}
+#music #music-artist {color:#56775B}
+#music .music-controls {display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+#music button,#music .music-controls a {font:inherit;color:#303F34;background:#F6F3E9;border:1px solid #A8BE91;border-radius:20px;padding:9px 13px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+#music .music-controls a,#music button[aria-pressed=true] {background:#DFE8D6}
+#music button:focus-visible,#music a:focus-visible {outline:2px solid #56775B;outline-offset:3px}
+#music .music-hint {font-size:12px;color:#56775B;margin:10px auto 20px}
+#music .music-artists {display:flex;justify-content:center;flex-wrap:wrap;gap:8px;border-top:1px solid #DFE8D6;padding-top:18px}
+#music .music-artists button {font-size:13px}
+#music .music-closing {margin:28px auto 0;font:italic 17px/1.7 Georgia,serif;color:#56775B}
+@media(max-width:560px){#music{width:calc(100% - 32px)}#music .music-body{padding:14px}#music .music-visual{gap:12px}#music .music-controls{gap:6px}#music .music-companion p{font-size:12px}}
+
+/* Artist gallery */
+#music .music-gallery{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,680px) minmax(110px,1fr);gap:18px;align-items:center;max-width:1100px;margin:auto}
+#music .music-window{width:100%;min-width:0}
+#music .artist-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px}
+#music .artist-card{display:grid;justify-items:center;align-content:start;gap:5px;min-width:0}
+#music .artist-photo{display:grid;justify-items:center;gap:4px;color:#56775B;font:11px Arial,sans-serif;text-decoration:none}
+#music .artist-photo img{display:block;width:clamp(52px,6vw,88px);height:auto;aspect-ratio:1;border:3px solid transparent;border-radius:50%;box-sizing:border-box}
+#music .artist-card:has(button[aria-pressed="true"]) img{border-color:#56775B}
+#music .artist-card button{font-size:12px;padding:5px 8px;max-width:100%;overflow-wrap:anywhere;text-align:center}
+#music .music-art-credit{font-size:11px;color:#56775B;margin-top:14px}
+@media(max-width:900px){#music .music-gallery{grid-template-columns:minmax(0,1fr);gap:14px}#music .music-window{grid-row:1}#music .artist-side{grid-template-columns:repeat(4,minmax(0,1fr))}#music .artist-photo img{width:76px}}
+@media(max-width:380px){#music .artist-side{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Spacious artist layout */
+#music .music-gallery{max-width:1240px;grid-template-columns:minmax(0,1fr) minmax(0,540px) minmax(0,1fr);gap:28px;align-items:center}
+#music .artist-side{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px;align-items:start}
+#music .artist-card{gap:8px}
+#music .artist-photo{gap:6px}
+#music .artist-photo img{width:clamp(64px,7vw,92px);max-width:100%;object-fit:contain;background:#DFE8D6}
+#music .artist-card button{width:100%;min-height:48px;max-width:150px;border-radius:12px;padding:6px 3px;line-height:1.25;overflow-wrap:normal;word-break:normal;font-size:12px}
+#music .music-body{padding:20px}
+@media(max-width:1100px){#music .music-gallery{grid-template-columns:minmax(0,1fr);max-width:680px;gap:26px}#music .music-window{grid-row:1}#music .artist-side{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}#music .artist-photo img{width:84px}}
+@media(max-width:560px){#music .artist-side{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}#music .music-body{padding:14px}}
