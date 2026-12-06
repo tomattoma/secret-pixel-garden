@@ -1,0 +1,15 @@
+#interests .interests-intro, #interests .interests-closing {
+  display:block; width:100%; max-width:none; margin:0 auto; padding:0;
+  text-align:center; color:#56775B; line-height:1.7;
+}
+#interests .interests-intro { margin-bottom:32px; }
+#interests .interests-closing { margin-top:36px; font:italic 17px/1.7 Georgia,serif; }
+#interests .interests-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; align-items:stretch; }
+#interests .interest-card { min-width:0; display:flex; flex-direction:column; overflow:hidden; border:1px solid #A8BE91; border-radius:8px; background:#FFFCF5; }
+#interests .interest-card img, #interests .interest-growth-placeholder { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; }
+#interests .interest-growth-placeholder { display:grid; place-items:center; background:#EEDDE5; color:#794C65; font: bold clamp(20px,3vw,32px) Georgia,serif; text-align:center; }
+#interests .interest-copy { padding:20px; flex:1; }
+#interests .interest-copy h3 { font: bold 21px/1.25 Georgia,serif; color:#303F34; margin:0 0 12px; min-height:2.5em; }
+#interests .interest-copy p { width:100%; max-width:none; margin:0; padding:0; text-align:left; font-size:14px; line-height:1.65; color:#56775B; }
+@media(max-width:900px){#interests .interests-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:560px){#interests .interests-grid{grid-template-columns:1fr;} #interests .interest-copy h3{min-height:0;}}
