@@ -11,7 +11,7 @@ function render() {
  const title = tracks[song];
  root.querySelector("#music-track").textContent = title;
  root.querySelector("#music-artist").textContent = name;
- root.querySelector("#music-count").textContent = `NOW SELECTED · ${pad(song+1)} / ${pad(tracks.length)}`;
+ root.querySelector("#music-count").textContent = `${gardenT("NOW SELECTED")} · ${pad(song+1)} / ${pad(tracks.length)}`;
  root.querySelector("#music-listen").href = "https://open.spotify.com/search/" + encodeURIComponent(name + " " + title);
  root.style.setProperty("--record-label",colors[artist]);
  buttons.forEach((button,i)=>button.setAttribute("aria-pressed",String(i===artist)));

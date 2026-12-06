@@ -236,7 +236,7 @@ if (characterButton && characterReaction) {
 
         setPose(pose);
 
-        characterReaction.textContent = message;
+        characterReaction.textContent = gardenT(message);
 
         characterReaction.classList.add("visible");
 
@@ -481,20 +481,20 @@ const russianLevel = document.querySelector(
 if (kazakhDescription) {
 
     kazakhDescription.textContent =
-        "My native language and an important part of my cultural identity.";
+        gardenT("My native language and an important part of my cultural identity.");
 
 }
 
 if (russianDescription) {
 
     russianDescription.textContent =
-        "Growing up bilingual in Kazakhstan, I have spoken Russian since childhood.";
+        gardenT("Growing up bilingual in Kazakhstan, I have spoken Russian since childhood.");
 
 }
 
 if (russianLevel) {
 
-    russianLevel.textContent = "Native-level fluency";
+    russianLevel.textContent = gardenT("Native-level fluency");
 
 }
 
