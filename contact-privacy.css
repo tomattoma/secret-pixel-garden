@@ -19,3 +19,8 @@
 .cp-footer a{text-decoration:underline;text-underline-offset:3px}
 .cp-footer p{margin:12px auto 0}
 @media(max-width:600px){.cp-main{padding:36px 18px 48px}.cp-grid{grid-template-columns:1fr}}
+
+.privacy-teacher{display:flex;align-items:center;justify-content:center;gap:24px;max-width:760px;margin:24px auto;padding:12px;}
+.privacy-teacher img{width:150px;height:auto;object-fit:contain;flex-shrink:0;}
+.privacy-teacher p{position:relative;background:#FFFCF5;border:2px solid #A8BE91;border-radius:12px;padding:18px;max-width:360px;margin:0;text-align:center;color:#303F34;}
+@media(max-width:480px){.privacy-teacher{flex-direction:column;gap:12px}.privacy-teacher img{width:120px}}
