@@ -1,0 +1,13 @@
+@startuml
+component Browser
+component "HTML / CSS" as H
+component "i18n.js" as I
+component "Interaction JS" as J
+folder "Local assets" as A
+database "Browser storage" as S
+Browser --> H
+H --> I
+H --> J
+H --> A
+I --> S
+@enduml

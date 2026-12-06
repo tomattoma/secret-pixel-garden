@@ -1,0 +1,14 @@
+@startuml
+left to right direction
+actor Visitor
+rectangle "Secret Pixel Garden" {
+ usecase "Browse portfolio" as A
+ usecase "Switch language" as B
+ usecase "Explore interactive content" as C
+ usecase "Open contact links" as D
+}
+Visitor --> A
+Visitor --> B
+Visitor --> C
+Visitor --> D
+@enduml
