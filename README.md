@@ -22,4 +22,4 @@ Run `node --check` on each JavaScript file. Test navigation, language switching 
 No login or contact form. Do not publish private data or grades. Personal photographs and AI-assisted artwork are not granted a blanket reuse license. External culture photograph: https://unsplash.com/photos/blue-and-white-bus-on-road-near-trees-during-daytime-CX7fI2LXJgo ; confirm creator and applicable license. Music fan art is unofficial; Spotify links lead to external services. Verify third-party permissions before release.
 
 ## Deployment
-InfinityFree free subdomain; upload website files only, excluding `.git` and credentials. Public HTTPS URL pending. Pre-documentation commit: `acd58b6`.
+InfinityFree free subdomain; upload website files only, excluding `.git` and credentials. Public website: https://secretpixelgarden.infinityfree.me/ (launched December 6, 2026). HTTPS confirmed in the author’s browser. Occasional stuttering was reported; performance has not been measured.
